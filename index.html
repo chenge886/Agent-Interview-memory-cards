@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent 面经记忆卡</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/cards.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AI Interview Flashcards</p>
+        <h1>AI Agent 面经记忆卡</h1>
+        <p class="subtitle">翻卡复习、四档记忆、进度统计和自定义题库，适合期末作业展示和个人复习。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="addCardBtn" type="button">新增卡片</button>
+        <button class="btn" id="exportBtn" type="button">导出自定义</button>
+        <label class="btn file-btn" for="importFile">导入 JSON</label>
+        <input id="importFile" type="file" accept="application/json,.json">
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid" aria-label="学习统计"></section>
+
+    <main class="layout">
+      <aside class="side-panel" aria-label="筛选与进度">
+        <div class="panel-section">
+          <label class="search-box">
+            <span>搜索题目或答案</span>
+            <input id="searchInput" type="search" placeholder="例如：MCP、RAG、幻觉">
+          </label>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">学习模式</div>
+          <div class="chip-row" id="modeBar"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">主题分类</div>
+          <div class="chip-row scrollable" id="topicBar"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">认知层级</div>
+          <div class="chip-row" id="layerBar"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">分类掌握率</div>
+          <div class="topic-progress" id="topicProgress"></div>
+        </div>
+      </aside>
+
+      <section class="study-panel" aria-label="卡片学习区">
+        <div class="toolbar">
+          <div>
+            <strong id="currentMode">全部卡片</strong>
+            <span id="filterMeta">0 张</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="icon-btn" id="shuffleBtn" type="button" title="乱序">乱序</button>
+            <button class="icon-btn" id="resetOrderBtn" type="button" title="重置顺序">重置</button>
+            <button class="icon-btn danger" id="clearProgressBtn" type="button" title="清空学习记录">清空记录</button>
+          </div>
+        </div>
+
+        <div id="cardHost" class="card-host" aria-live="polite"></div>
+
+        <div class="progressbar" aria-hidden="true"><i id="progressFill"></i></div>
+        <nav class="nav-row" aria-label="卡片导航">
+          <button class="btn" id="prevBtn" type="button">上一张</button>
+          <span class="counter" id="counter">0 / 0</span>
+          <button class="btn" id="nextBtn" type="button">下一张</button>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="customDialog" class="dialog">
+    <form id="customForm" method="dialog">
+      <input type="hidden" id="customId">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">新增自定义卡片</h2>
+        <button class="ghost-btn" id="closeDialogBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <label>
+        题目
+        <input id="customQuestion" name="question" required maxlength="120" placeholder="输入面试题">
+      </label>
+      <label>
+        答案
+        <textarea id="customAnswer" name="answer" required maxlength="500" rows="7" placeholder="答案不超过 500 字"></textarea>
+      </label>
+      <div class="form-grid">
+        <label>
+          分类
+          <select id="customTopic" name="topic"></select>
+        </label>
+        <label>
+          层级
+          <select id="customLayer" name="layer">
+            <option value="L1">L1 记忆</option>
+            <option value="L2">L2 理解</option>
+            <option value="L3">L3 边界</option>
+          </select>
+        </label>
+      </div>
+      <menu>
+        <button class="btn" id="cancelDialogBtn" type="button">取消</button>
+        <button class="btn primary" type="submit">保存卡片</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
