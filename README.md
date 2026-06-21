@@ -106,21 +106,6 @@ npm test
 - 内置题库数量和答案长度限制。
 - 单屏布局、局部滚动和移动端相关 CSS 约束。
 
-## GitHub Pages 部署
-
-如果仓库已经推送到 GitHub，可以在仓库页面开启 Pages：
-
-1. 打开仓库 `Settings`。
-2. 进入 `Pages`。
-3. `Build and deployment` 选择 `Deploy from a branch`。
-4. Branch 选择 `main`，目录选择 `/root`。
-5. 保存后等待 GitHub Pages 构建完成。
-
-部署完成后，访问地址通常是：
-
-```text
-https://你的用户名.github.io/仓库名/
-```
 
 ## 内容说明
 
