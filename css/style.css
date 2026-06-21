@@ -657,9 +657,15 @@ menu {
 }
 
 @media (max-width: 720px) {
+  html,
+  body {
+    height: 100dvh;
+  }
+
   .app-shell {
-    width: min(100% - 20px, 680px);
-    padding: 10px 0;
+    width: min(100% - 16px, 680px);
+    height: 100dvh;
+    padding: 8px 0;
   }
 
   .eyebrow,
@@ -668,46 +674,86 @@ menu {
   }
 
   .hero {
-    gap: 8px;
-    margin-bottom: 8px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    margin-bottom: 0;
+    font-size: 20px;
+    line-height: 1.2;
   }
 
   .hero-actions,
-  .toolbar-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .stats-grid,
+  .search-section,
+  .mode-section,
+  .layer-section,
+  .progress-section {
+    display: none;
   }
 
-  .hero-actions .btn,
-  .hero-actions .file-btn,
-  .toolbar-actions .icon-btn {
-    min-height: 32px;
-    padding-inline: 6px;
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .topic-section {
+    display: block;
+  }
+
+  .topic-section .section-title {
+    display: none;
+  }
+
+  #topicBar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  #topicBar::-webkit-scrollbar {
+    display: none;
+  }
+
+  #topicBar .chip {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 5px 10px;
     font-size: 12px;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(6, minmax(104px, 1fr));
-    margin-bottom: 8px;
-  }
-
-  .scrollable {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: thin;
-  }
-
-  .scrollable .chip {
-    flex: 0 0 auto;
-  }
-
-  .study-panel,
-  .side-panel {
-    padding: 12px;
+  .study-panel {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 6px;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    min-height: 0;
+    padding: 8px;
+    overflow: hidden;
   }
 
   .toolbar,
@@ -720,6 +766,32 @@ menu {
     max-width: 100%;
   }
 
+  .toolbar {
+    margin-bottom: 0;
+  }
+
+  .toolbar > div:first-child {
+    display: none;
+  }
+
+  .toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .toolbar-actions .icon-btn {
+    min-height: 28px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .card-host {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .card-scene,
   .flashcard,
   .card-face {
@@ -728,27 +800,80 @@ menu {
   }
 
   .card-face {
-    padding: 18px;
+    padding: 12px;
+  }
+
+  .tag-row {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tag,
+  .level {
+    min-height: 22px;
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+
+  .star-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .question {
+    font-size: clamp(18px, 6vw, 24px);
+    line-height: 1.3;
+  }
+
+  .answer {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hint {
+    font-size: 11px;
   }
 
   .review-actions {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .review-actions button {
+    min-height: 32px;
+    padding-inline: 4px;
+    font-size: 12px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
   }
 
+  .progressbar {
+    height: 4px;
+    margin: 2px 0;
+  }
+
   .nav-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+    gap: 6px;
     width: 100%;
+  }
+
+  .counter {
+    min-width: 0;
+    font-size: 12px;
   }
 
   .nav-row .btn {
     width: 100%;
+    min-height: 30px;
     min-width: 0;
-    padding-inline: 8px;
+    padding-inline: 6px;
+    font-size: 12px;
   }
 }
 

@@ -18,6 +18,11 @@ test("static entrypoint wires the app, data, core logic and essential UI regions
   assert.match(html, /id="statsGrid"/);
   assert.match(html, /id="customDialog"/);
   assert.match(html, /id="importFile"/);
+  assert.match(html, /class="panel-section search-section"/);
+  assert.match(html, /class="panel-section mode-section"/);
+  assert.match(html, /class="panel-section topic-section"/);
+  assert.match(html, /class="panel-section layer-section"/);
+  assert.match(html, /class="panel-section progress-section"/);
 });
 
 test("stylesheet includes responsive, flip-card and touch-friendly layout rules", () => {
@@ -43,6 +48,19 @@ test("topic progress list is fully expanded without its own scrollbar", () => {
   assert.ok(match, "topic progress style block should exist");
   assert.doesNotMatch(match[1], /max-height/);
   assert.doesNotMatch(match[1], /overflow-y:\s*auto/);
+});
+
+test("mobile layout keeps only title, topic filter, card and compact controls", () => {
+  const css = read("css/style.css");
+  const mobile = css.match(/@media \(max-width: 720px\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(mobile, "mobile breakpoint should exist");
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.app-shell\s*\{[\s\S]*height:\s*100dvh;/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.hero\s*\{[\s\S]*text-align:\s*center;[\s\S]*justify-content:\s*center;/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.hero-actions,\s*[\s\S]*\.stats-grid,\s*[\s\S]*\.search-section,\s*[\s\S]*\.mode-section,\s*[\s\S]*\.layer-section,\s*[\s\S]*\.progress-section\s*\{[\s\S]*display:\s*none;/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.topic-section\s*\{[\s\S]*display:\s*block;/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*#topicBar\s*\{[\s\S]*overflow-x:\s*auto;[\s\S]*white-space:\s*nowrap;/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.layout\s*\{[\s\S]*grid-template-rows:\s*auto minmax\(0,\s*1fr\);/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.study-panel\s*\{[\s\S]*grid-template-rows:\s*auto minmax\(0,\s*1fr\) auto auto;/);
 });
 
 test("browser app exposes review, custom-card and import-export interactions", () => {
