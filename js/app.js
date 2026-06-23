@@ -32,6 +32,8 @@
   let position = 0;
   let shuffled = false;
   let flipped = false;
+  let topicMenuOpen = false;
+  let lastTopicToggleAt = 0;
   let touchStartX = 0;
 
   document.addEventListener("DOMContentLoaded", init);
@@ -50,7 +52,7 @@
       "resetOrderBtn", "clearProgressBtn", "prevBtn", "nextBtn", "addCardBtn",
       "exportBtn", "importFile", "customDialog", "customForm", "customId",
       "customQuestion", "customAnswer", "customTopic", "customLayer", "dialogTitle",
-      "closeDialogBtn", "cancelDialogBtn", "toast"
+      "closeDialogBtn", "cancelDialogBtn", "mobileTopicToggle", "toast"
     ].forEach((id) => {
       els[id] = document.getElementById(id);
     });
@@ -79,6 +81,17 @@
     els.customForm.addEventListener("submit", saveCustomCard);
     els.closeDialogBtn.addEventListener("click", closeCustomDialog);
     els.cancelDialogBtn.addEventListener("click", closeCustomDialog);
+    els.mobileTopicToggle.addEventListener("click", toggleTopicMenu);
+    els.mobileTopicToggle.addEventListener("pointerdown", toggleTopicMenu);
+    els.mobileTopicToggle.addEventListener("touchstart", toggleTopicMenu, { passive: false });
+    els.topicBar.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+    document.addEventListener("click", (event) => {
+      if (!topicMenuOpen) return;
+      if (event.target.closest("#mobileTopicToggle") || event.target.closest(".topic-section")) return;
+      setTopicMenuOpen(false);
+    });
     els.cardHost.addEventListener("touchstart", (event) => {
       touchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
@@ -162,10 +175,14 @@
       custom: Core.computeStats(cards, records, new Date()).custom
     });
 
-    renderChipBar(els.topicBar, Object.assign({ all: "全部主题" }, TOPIC_NAMES), filters.topic, (topic) => {
+    const topicLabels = Object.assign({ all: "全部主题" }, TOPIC_NAMES);
+    const topicCounts = Object.assign({ all: cards.length }, counts.topic);
+    renderChipBar(els.topicBar, topicLabels, filters.topic, (topic) => {
       filters.topic = topic;
+      setTopicMenuOpen(false);
       refresh(true);
-    }, Object.assign({ all: cards.length }, counts.topic));
+    }, topicCounts);
+    updateMobileTopicToggle(topicLabels, topicCounts);
 
     renderChipBar(els.layerBar, layerLabels, filters.layer, (layer) => {
       filters.layer = layer;
@@ -186,6 +203,31 @@
     host.querySelectorAll(".chip").forEach((button) => {
       button.addEventListener("click", () => onClick(button.dataset.key));
     });
+  }
+
+  function updateMobileTopicToggle(labels, counts) {
+    const label = labels[filters.topic] || "全部主题";
+    const count = counts && counts[filters.topic] != null ? counts[filters.topic] : 0;
+    els.mobileTopicToggle.innerHTML = `${escapeHTML(label)} <small>${count}</small>`;
+    els.mobileTopicToggle.setAttribute("aria-expanded", String(topicMenuOpen));
+    els.topicBar.classList.toggle("is-open", topicMenuOpen);
+  }
+
+  function setTopicMenuOpen(open) {
+    topicMenuOpen = open;
+    els.mobileTopicToggle.setAttribute("aria-expanded", String(topicMenuOpen));
+    els.topicBar.classList.toggle("is-open", topicMenuOpen);
+  }
+
+  function toggleTopicMenu(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    const now = Date.now();
+    if (now - lastTopicToggleAt < 220) return;
+    lastTopicToggleAt = now;
+    setTopicMenuOpen(!topicMenuOpen);
   }
 
   function renderCard() {
@@ -320,7 +362,9 @@
   function handleKeydown(event) {
     const tag = event.target && event.target.tagName;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
-    if (event.code === "Space") {
+    if (event.key === "Escape" && topicMenuOpen) {
+      setTopicMenuOpen(false);
+    } else if (event.code === "Space") {
       event.preventDefault();
       flipped = !flipped;
       renderCard();
