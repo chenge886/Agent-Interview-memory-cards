@@ -25,12 +25,35 @@ test("static entrypoint wires the app, data, core logic and essential UI regions
   assert.match(html, /class="panel-section progress-section"/);
 });
 
+test("static entrypoint exposes a GitHub source link in the header", function() {
+  const html = read("index.html");
+  assert.ok(html.includes('id="githubSourceLink"'));
+  assert.ok(html.includes('href="https://github.com/chenge886/Agent-------"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(html.includes('aria-label="查看 GitHub 源码"'));
+});
+
+test("header keeps the GitHub source link grouped with header actions", () => {
+  const html = read("index.html");
+  const actionsStart = html.indexOf('<div class="hero-actions">');
+  const githubStart = html.indexOf('id="githubSourceLink"');
+  const actionsEnd = html.indexOf('</div>', actionsStart);
+  assert.ok(actionsStart >= 0, "hero actions should exist");
+  assert.ok(githubStart > actionsStart && githubStart < actionsEnd, "GitHub link should be inside the header action group");
+});
+
 test("stylesheet includes responsive, flip-card and touch-friendly layout rules", () => {
   const css = read("css/style.css");
   assert.match(css, /\.flashcard\.is-flipped/);
   assert.match(css, /@media \(max-width: 720px\)/);
   assert.match(css, /touch-action: pan-y/);
   assert.match(css, /border-radius: 8px/);
+  assert.match(css, /\.github-link\s*\{/);
+  assert.match(css, /\.github-link svg\s*\{/);
+  assert.match(css, /\.sr-only\s*\{/);
+  assert.match(css, /\.hero-actions\s*\{[\s\S]*margin-left:\s*auto;[\s\S]*justify-content:\s*flex-end;/);
+  assert.doesNotMatch(css, /\.hero-github-link/);
 });
 
 test("stylesheet uses a single-screen shell with local scrolling regions", () => {
